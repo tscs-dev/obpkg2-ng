@@ -1,6 +1,6 @@
 import { ENV } from './env'
 
-export type PlatformId = 'hmmsim' | 'openbve'
+export type PlatformId = 'hmmsim' | 'hmmsimlegacy' | 'openbve'
 
 export interface PlatformMeta {
   id: PlatformId
@@ -16,6 +16,12 @@ export const PLATFORMS: Record<PlatformId, PlatformMeta> = {
     shortCode: 'H2',
     color: '#569E7B',
   },
+  hmmsimlegacy: {
+    id: 'hmmsimlegacy',
+    name: 'Hmmsim Legacy',
+    shortCode: 'HL',
+    color: '#6C9B68',
+  },
   openbve: {
     id: 'openbve',
     name: 'OpenBVE',
@@ -24,10 +30,10 @@ export const PLATFORMS: Record<PlatformId, PlatformMeta> = {
   },
 }
 
-export const PLATFORM_ORDER: PlatformId[] = ['hmmsim', 'openbve']
+export const PLATFORM_ORDER: PlatformId[] = ['hmmsim', 'hmmsimlegacy', 'openbve']
 
 export function isKnownPlatform(platform: string): platform is PlatformId {
-  return platform === 'hmmsim' || platform === 'openbve'
+  return platform === 'hmmsim' || platform === 'hmmsimlegacy' || platform === 'openbve'
 }
 
 export function getPlatformMeta(platform: string): PlatformMeta {
@@ -54,7 +60,7 @@ export function encodeBase64Ascii(input: string): string {
 
 /**
  * 严格沿用旧版下载规则：
- * - hmmsim 平台跳转安装引导页 https://api.zbx1425.cn/install/?t=BASE64("hm"+packID)&l={lang}
+ * - hmmsim / hmmsimlegacy 跳转安装引导页，token 为 BASE64(("hm"|"hl")+packID)
  * - 其余平台直接使用文件自身的 FetchURL
  */
 export function buildFileDownloadUrl(
@@ -63,8 +69,9 @@ export function buildFileDownloadUrl(
   fetchUrl: string | undefined,
   locale: string,
 ): string | null {
-  if (platform === 'hmmsim') {
-    const token = encodeBase64Ascii(`hm${packageId}`)
+  if (platform === 'hmmsim' || platform === 'hmmsimlegacy') {
+    const shortKey = platform === 'hmmsimlegacy' ? 'hl' : 'hm';
+    const token = encodeBase64Ascii(`${shortKey}${packageId}`)
     const params = new URLSearchParams({
       t: token,
       l: locale,

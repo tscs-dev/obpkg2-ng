@@ -43,7 +43,7 @@ const authStore = useAuthStore()
 const mobileSheetOpen = ref(false)
 
 function parsePlatformQuery(raw: unknown): PlatformFilter {
-  if (raw === 'hmmsim' || raw === 'openbve' || raw === 'all' || raw === '+') {
+  if (raw === 'hmmsim' || raw === 'hmmsimlegacy' || raw === 'openbve' || raw === 'all' || raw === '+') {
     return raw
   }
   return '+'

@@ -25,11 +25,11 @@ export default {
   landing: {
     headline: '路線庫：一鍵下載並安裝模擬列車作品',
     summary:
-      'HSRoutes（Hmmsim 路線庫）集中收錄社群授權的 Hmmsim 2 與 OpenBVE 作品資源，省去手動搜尋雲端硬碟、解壓縮與整理資料夾的繁瑣流程。',
+      'HSRoutes（Hmmsim 路線庫）集中收錄社群授權的 Hmmsim 與 OpenBVE 作品資源，省去手動搜尋雲端硬碟、解壓縮與整理資料夾的繁瑣流程。',
     downloadApk: '下載 Android App (APK)',
     browseCatalog: '瀏覽網頁作品目錄',
     metaLicense: '免費、開源',
-    metaPlatforms: '支援 Android (Hmmsim 2) 與 PC (OpenBVE)',
+    metaPlatforms: '支援 Android (Hmmsim) 與 PC (OpenBVE)',
     badgeTitle: '最新版本',
     recentHeading: '近期更新作品',
     viewAllPackages: '查看全部作品',
@@ -45,7 +45,7 @@ export default {
       {
         num: '02',
         title: '一鍵下載與自動安裝',
-        detail: '選擇作品後 App 會自動下載並安裝，接著開啟 Hmmsim 2 即可駕駛。',
+        detail: '選擇作品後 App 會自動下載並安裝，接著開啟 Hmmsim 即可駕駛。',
       },
       {
         num: '03',
@@ -97,7 +97,7 @@ export default {
       '無法從連結中解析出有效的作品資訊，請檢查連結是否完整。',
     errorUnsupportedPlatform: '暫不支援該平台的一鍵安裝',
     errorUnsupportedPlatformDesc:
-      '目前僅支援 Hmmsim 2 平台的一鍵啟動安裝，其他平台請前往作品目錄手動下載。',
+      '目前僅支援 Hmmsim 平台的一鍵啟動安裝，其他平台請前往作品目錄手動下載。',
     errorNotFound: '未找到對應的作品',
     errorNotFoundDesc: '該作品可能已被作者下架或不存在。',
     errorNetwork: '取得作品資訊失敗',

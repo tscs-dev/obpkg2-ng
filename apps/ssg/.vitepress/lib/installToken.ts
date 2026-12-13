@@ -51,7 +51,7 @@ export function parseInstallToken(raw: string | null | undefined): TokenResult {
     return { ok: false, code: 'malformed' }
   }
 
-  if (platform !== 'hm') {
+  if (platform !== 'hm' && platform !== 'hl') {
     return { ok: false, code: 'unsupported_platform' }
   }
 

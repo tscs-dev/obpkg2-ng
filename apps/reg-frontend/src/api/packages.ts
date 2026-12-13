@@ -8,7 +8,7 @@ import type {
   SavePackageInfoPayload,
 } from '@/types/models'
 
-export type PlatformFilter = '+' | 'hmmsim' | 'openbve' | 'all'
+export type PlatformFilter = '+' | 'hmmsim' | 'hmmsimlegacy' | 'openbve' | 'all'
 
 export interface PackageListParams {
   platform?: PlatformFilter

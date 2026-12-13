@@ -25,11 +25,11 @@ export default {
   landing: {
     headline: 'HSRoutes: 철도 시뮬레이터 애드온 원클릭 다운로드 및 설치',
     summary:
-      'HSRoutes는 커뮤니티 제작자의 허가를 받아 공유되는 Hmmsim 2 및 OpenBVE 호환 애드온을 한곳에 모아, 클라우드에서 파일을 찾고 압축을 풀어 폴더에 옮기는 번거로운 과정을 생략합니다.',
+      'HSRoutes는 커뮤니티 제작자의 허가를 받아 공유되는 Hmmsim 및 OpenBVE 호환 애드온을 한곳에 모아, 클라우드에서 파일을 찾고 압축을 풀어 폴더에 옮기는 번거로운 과정을 생략합니다.',
     downloadApk: 'Android 앱 다운로드 (APK)',
     browseCatalog: '웹 카탈로그 보기',
     metaLicense: '무료 · 오픈 소스',
-    metaPlatforms: 'Android(Hmmsim 2) 및 PC(OpenBVE) 지원',
+    metaPlatforms: 'Android(Hmmsim) 및 PC(OpenBVE) 지원',
     badgeTitle: '최신 버전',
     recentHeading: '최근 업데이트된 애드온',
     viewAllPackages: '모두 보기',
@@ -47,7 +47,7 @@ export default {
         num: '02',
         title: '원클릭 다운로드 및 자동 설치',
         detail:
-          '애드온을 선택하면 앱이 자동으로 다운로드하고 설치합니다. Hmmsim 2를 열면 바로 운전할 수 있습니다.',
+          '애드온을 선택하면 앱이 자동으로 다운로드하고 설치합니다. Hmmsim을 열면 바로 운전할 수 있습니다.',
       },
       {
         num: '03',
@@ -101,7 +101,7 @@ export default {
       '링크에서 유효한 애드온 정보를 확인할 수 없습니다. URL이 완전한지 확인해 주세요.',
     errorUnsupportedPlatform: '해당 플랫폼의 원클릭 설치를 지원하지 않습니다',
     errorUnsupportedPlatformDesc:
-      '현재 Hmmsim 2 플랫폼만 원클릭 설치를 지원합니다. 다른 플랫폼은 카탈로그에서 직접 다운로드해 주세요.',
+      '현재 Hmmsim 플랫폼만 원클릭 설치를 지원합니다. 다른 플랫폼은 카탈로그에서 직접 다운로드해 주세요.',
     errorNotFound: '해당 애드온을 찾을 수 없습니다',
     errorNotFoundDesc:
       '제작자가 삭제했거나 존재하지 않는 애드온입니다.',

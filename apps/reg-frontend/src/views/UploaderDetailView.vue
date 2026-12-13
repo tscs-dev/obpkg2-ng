@@ -215,7 +215,7 @@ const enrichedPackages = computed<PackageSummary[]>(() => {
 
 const hmmsimCount = computed(
   () =>
-    enrichedPackages.value.filter((p) => p.Platforms?.includes('hmmsim')).length,
+    enrichedPackages.value.filter((p) => p.Platforms?.includes('hmmsim') || p.Platforms?.includes('hmmsimlegacy')).length,
 )
 const openbveCount = computed(
   () =>

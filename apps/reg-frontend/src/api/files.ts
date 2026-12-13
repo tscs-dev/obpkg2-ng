@@ -2,7 +2,7 @@ import { apiClient, fetchPaginated, parseContentRange } from './client'
 import type { PackageFile, PaginatedResult, SaveFilePayload } from '@/types/models'
 
 export type FileValidationFilter = 'pending' | 'validated' | 'all'
-export type FilePlatformFilter = 'all' | 'hmmsim' | 'openbve'
+export type FilePlatformFilter = 'all' | 'hmmsim' | 'hmmsimlegacy' | 'openbve'
 
 export interface FileListParams {
   platform?: FilePlatformFilter

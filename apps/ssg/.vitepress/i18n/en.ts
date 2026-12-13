@@ -25,11 +25,11 @@ export default {
   landing: {
     headline: 'HSRoutes: Download & Install Train Sim Add-ons in One Click',
     summary:
-      'HSRoutes is a centralized repository of creator-authorized add-ons for Hmmsim 2 and OpenBVE, eliminating the hassle of searching cloud drives, extracting archives, and moving files into folders.',
+      'HSRoutes is a centralized repository of creator-authorized add-ons for Hmmsim and OpenBVE, eliminating the hassle of searching cloud drives, extracting archives, and moving files into folders.',
     downloadApk: 'Download Android App (APK)',
     browseCatalog: 'Browse Add-on Catalog',
     metaLicense: 'Free & Open Source',
-    metaPlatforms: 'Supports Android (Hmmsim 2) & PC (OpenBVE)',
+    metaPlatforms: 'Supports Android (Hmmsim) & PC (OpenBVE)',
     badgeTitle: 'Latest Version',
     recentHeading: 'Recently Updated Add-ons',
     viewAllPackages: 'View All',
@@ -47,7 +47,7 @@ export default {
         num: '02',
         title: 'One-click download and auto-install',
         detail:
-          'Select an add-on and the app will automatically download and install it. Open Hmmsim 2 to start driving.',
+          'Select an add-on and the app will automatically download and install it. Open Hmmsim to start driving.',
       },
       {
         num: '03',
@@ -101,7 +101,7 @@ export default {
       'Could not find valid add-on information in this link. Please check that the URL is complete.',
     errorUnsupportedPlatform: 'One-click install not available for this platform',
     errorUnsupportedPlatformDesc:
-      'Currently only Hmmsim 2 supports one-click install. For other platforms, please download manually from the catalog.',
+      'Currently only Hmmsim supports one-click install. For other platforms, please download manually from the catalog.',
     errorNotFound: 'Add-on not found',
     errorNotFoundDesc: 'This add-on may have been removed by its creator or does not exist.',
     errorNetwork: 'Failed to fetch add-on information',

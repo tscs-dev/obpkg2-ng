@@ -86,6 +86,7 @@ const platformOptions = computed<
 >(() => [
   { value: '+', label: t('packages.platformDownloadable') },
   { value: 'hmmsim', label: PLATFORMS.hmmsim.name, color: PLATFORMS.hmmsim.color },
+  { value: 'hmmsimlegacy', label: PLATFORMS.hmmsimlegacy.name, color: PLATFORMS.hmmsimlegacy.color },
   { value: 'openbve', label: PLATFORMS.openbve.name, color: PLATFORMS.openbve.color },
   { value: 'all', label: t('packages.platformAll') },
 ])

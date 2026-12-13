@@ -25,11 +25,11 @@ export default {
   landing: {
     headline: '线路库：一键下载并安装模拟列车作品',
     summary:
-      'HSRoutes（Hmmsim 线路库）集中收录社区授权的 Hmmsim 2 与 OpenBVE 作品资源，省去手动检索网盘、解压与整理目录的繁琐流程。',
+      'HSRoutes（Hmmsim 线路库）集中收录社区授权的 Hmmsim 与 OpenBVE 作品资源，省去手动检索网盘、解压与整理目录的繁琐流程。',
     downloadApk: '下载 Android App (APK)',
     browseCatalog: '浏览网页作品目录',
     metaLicense: '免费、开源',
-    metaPlatforms: '支持 Android (Hmmsim 2) 与 PC (OpenBVE)',
+    metaPlatforms: '支持 Android (Hmmsim) 与 PC (OpenBVE)',
     badgeTitle: '最新版本',
     recentHeading: '近期更新作品',
     viewAllPackages: '查看全部作品',
@@ -44,7 +44,7 @@ export default {
       {
         num: '02',
         title: '一键下载与自动安装',
-        detail: '选择作品后 App 会自动下载并安装，随后打开 Hmmsim 2 即可驾驶。',
+        detail: '选择作品后 App 会自动下载并安装，随后打开 Hmmsim 即可驾驶。',
       },
       {
         num: '03',
@@ -91,7 +91,7 @@ export default {
     errorInvalidLink: '安装链接无效或已损坏',
     errorInvalidLinkDesc: '无法从链接中解析出有效的作品信息，请检查链接是否完整。',
     errorUnsupportedPlatform: '暂不支持该平台的一键安装',
-    errorUnsupportedPlatformDesc: '目前仅支持 Hmmsim 2 平台的一键唤起安装，其他平台请前往作品目录手动下载。',
+    errorUnsupportedPlatformDesc: '目前仅支持 Hmmsim 平台的一键唤起安装，其他平台请前往作品目录手动下载。',
     errorNotFound: '未找到对应的作品',
     errorNotFoundDesc: '该作品可能已被作者下架或不存在。',
     errorNetwork: '获取作品信息失败',

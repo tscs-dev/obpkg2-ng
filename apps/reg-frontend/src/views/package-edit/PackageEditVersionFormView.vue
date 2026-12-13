@@ -15,7 +15,7 @@ import FormPanel from '@/components/form/FormPanel.vue'
 import FormRow from '@/components/form/FormRow.vue'
 import FileCartonPickerDialog from '@/components/editor/FileCartonPickerDialog.vue'
 import FileAuditMenu from '@/components/admin/FileAuditMenu.vue'
-import { PLATFORMS, PLATFORM_ORDER } from '@/config/platforms'
+import { PLATFORMS, PLATFORM_ORDER, isKnownPlatform, type PlatformId } from '@/config/platforms'
 import { useAuthStore } from '@/stores/auth'
 import { usePackageCacheActions, usePackageDetailQuery } from '@/queries/packages'
 import { useFileCacheActions } from '@/queries/files'
@@ -67,7 +67,7 @@ const existingFile = computed(() => {
   return packageQuery.data.value?.Files?.find((f) => f.ID === fileId.value) ?? null
 })
 
-const platform = ref<'hmmsim' | 'openbve'>('hmmsim')
+const platform = ref<PlatformId>('hmmsim')
 const version = ref('1.0')
 const authEmail = ref('')
 const storagePath = ref('')
@@ -108,7 +108,7 @@ watch(
       storagePath.value = ''
       fileSize.value = ''
     } else if (file) {
-      platform.value = file.Platform === 'openbve' ? 'openbve' : 'hmmsim'
+      platform.value = isKnownPlatform(file.Platform) ? file.Platform : 'hmmsim'
       version.value = file.Version ?? ''
       authEmail.value = file.AuthParam ?? ''
       storagePath.value = file.URLParam ?? ''

@@ -25,11 +25,11 @@ export default {
   landing: {
     headline: 'HSRoutes：鉄道シミュレーター向けアドオンをワンクリックでダウンロード＆インストール',
     summary:
-      'HSRoutesは、作者の許諾を得て公開されているHmmsim 2およびOpenBVE対応のアドオンを一元的に収録。クラウドストレージでの検索・解凍・フォルダへの配置といった煩雑な手順を省きます。',
+      'HSRoutesは、作者の許諾を得て公開されているHmmsimおよびOpenBVE対応のアドオンを一元的に収録。クラウドストレージでの検索・解凍・フォルダへの配置といった煩雑な手順を省きます。',
     downloadApk: 'Androidアプリをダウンロード (APK)',
     browseCatalog: 'Webカタログを見る',
     metaLicense: '無料・オープンソース',
-    metaPlatforms: 'Android（Hmmsim 2）およびPC（OpenBVE）対応',
+    metaPlatforms: 'Android（Hmmsim）およびPC（OpenBVE）対応',
     badgeTitle: '最新バージョン',
     recentHeading: '最近更新されたアドオン',
     viewAllPackages: 'すべて見る',
@@ -47,7 +47,7 @@ export default {
         num: '02',
         title: 'ワンクリックでダウンロード＆自動インストール',
         detail:
-          'アドオンを選択すると、アプリが自動でダウンロードとインストールを行います。あとはHmmsim 2を起動すればすぐに運転を楽しめます。',
+          'アドオンを選択すると、アプリが自動でダウンロードとインストールを行います。あとはHmmsimを起動すればすぐに運転を楽しめます。',
       },
       {
         num: '03',
@@ -101,7 +101,7 @@ export default {
       'リンクから有効なアドオン情報を取得できませんでした。URLが完全であるか確認してください。',
     errorUnsupportedPlatform: 'このプラットフォームではワンクリックインストールに対応していません',
     errorUnsupportedPlatformDesc:
-      '現在、ワンクリックインストールはHmmsim 2プラットフォームのみ対応しています。その他のプラットフォームはカタログから手動でダウンロードしてください。',
+      '現在、ワンクリックインストールはHmmsimプラットフォームのみ対応しています。その他のプラットフォームはカタログから手動でダウンロードしてください。',
     errorNotFound: '該当するアドオンが見つかりません',
     errorNotFoundDesc:
       'このアドオンは作者によって削除されたか、存在しない可能性があります。',

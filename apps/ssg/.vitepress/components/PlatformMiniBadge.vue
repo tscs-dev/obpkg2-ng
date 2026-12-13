@@ -2,19 +2,27 @@
 import { computed } from 'vue'
 import { cn } from 'cn'
 
-interface PlatformMeta {
-  id: string
+export type PlatformId = 'hmmsim' | 'hmmsimlegacy' | 'openbve'
+
+export interface PlatformMeta {
+  id: PlatformId
   name: string
   shortCode: string
   color: string
 }
 
-const KNOWN_PLATFORMS: Record<string, PlatformMeta> = {
+export const PLATFORMS: Record<PlatformId, PlatformMeta> = {
   hmmsim: {
     id: 'hmmsim',
     name: 'Hmmsim 2',
     shortCode: 'H2',
     color: '#569E7B',
+  },
+  hmmsimlegacy: {
+    id: 'hmmsimlegacy',
+    name: 'Hmmsim Legacy',
+    shortCode: 'HL',
+    color: '#6C9B68',
   },
   openbve: {
     id: 'openbve',
@@ -40,12 +48,12 @@ const resolved = computed<PlatformMeta[]>(() => {
     const key = raw.trim().toLowerCase()
     if (!key || seen.has(key)) continue
     seen.add(key)
-    const known = KNOWN_PLATFORMS[key]
+    const known = PLATFORMS[key as PlatformId] ?? undefined
     if (known) {
       result.push(known)
     } else {
       result.push({
-        id: key,
+        id: key as PlatformId,
         name: raw.trim(),
         shortCode: (raw.trim().slice(0, 2) || '??').toUpperCase(),
         color: '#737373',

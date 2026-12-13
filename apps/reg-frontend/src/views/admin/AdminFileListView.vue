@@ -67,7 +67,7 @@ function parseStatus(raw: unknown): FileValidationFilter {
 }
 
 function parsePlatform(raw: unknown): FilePlatformFilter {
-  if (raw === 'hmmsim' || raw === 'openbve' || raw === 'all') return raw
+  if (raw === 'hmmsim' || raw === 'hmmsimlegacy' || raw === 'openbve' || raw === 'all') return raw
   return 'all'
 }
 
@@ -164,6 +164,7 @@ const statusOptions = computed<{ value: FileValidationFilter; label: string }[]>
 const platformOptions = computed<{ value: FilePlatformFilter; label: string; color?: string }[]>(() => [
   { value: 'all', label: t('adminFiles.filters.allPlatforms') },
   { value: 'hmmsim', label: PLATFORMS.hmmsim.name, color: PLATFORMS.hmmsim.color },
+  { value: 'hmmsimlegacy', label: PLATFORMS.hmmsimlegacy.name, color: PLATFORMS.hmmsimlegacy.color },
   { value: 'openbve', label: PLATFORMS.openbve.name, color: PLATFORMS.openbve.color },
 ])
 

@@ -26,6 +26,10 @@ const props = withDefaults(defineProps<Props>(), {
 const { t } = useI18n()
 const preferences = usePreferencesStore()
 
+function usesInstallLink(platform: string | undefined): boolean {
+  return platform === 'hmmsim' || platform === 'hmmsimlegacy'
+}
+
 const sortedFiles = computed(() => {
   const list = (props.files ?? []).filter((file) => !file.NeedValidation || file.Validated)
   if (list.length === 0) return []
@@ -93,11 +97,11 @@ const sortedFiles = computed(() => {
               :href="file.downloadUrl"
               target="_blank"
             >
-              <ExternalLink v-if="file.primaryPlatform === 'hmmsim'" class="size-3.5" />
+              <ExternalLink v-if="usesInstallLink(file.primaryPlatform)" class="size-3.5" />
               <Download v-else class="size-3.5" />
               <span>
                 {{
-                  file.primaryPlatform === 'hmmsim'
+                  usesInstallLink(file.primaryPlatform)
                     ? t('detail.hmmsimInstallAction')
                     : t('detail.downloadAction')
                 }}
@@ -195,19 +199,19 @@ const sortedFiles = computed(() => {
                       :href="file.downloadUrl"
                       target="_blank"
                       :aria-label="
-                        file.primaryPlatform === 'hmmsim'
+                        usesInstallLink(file.primaryPlatform)
                           ? t('detail.hmmsimInstallAction')
                           : t('detail.downloadAction')
                       "
                     >
-                      <ExternalLink v-if="file.primaryPlatform === 'hmmsim'" class="size-4" />
+                      <ExternalLink v-if="usesInstallLink(file.primaryPlatform)" class="size-4" />
                       <Download v-else class="size-4" />
                     </a>
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent side="left">
                   {{
-                    file.primaryPlatform === 'hmmsim'
+                    usesInstallLink(file.primaryPlatform)
                       ? t('detail.hmmsimInstallAction')
                       : t('detail.downloadAction')
                   }}

@@ -21,7 +21,7 @@ function packagesLink(t: (k: string) => string): BreadcrumbItemData {
   return { label: t('packages.breadcrumb'), to: '/packages' }
 }
 
-function packageNewResolver(route: RouteLocationNormalizedLoaded, t: (k: string) => string): BreadcrumbItemData[] {
+function packageNewResolver(_: RouteLocationNormalizedLoaded, t: (k: string) => string): BreadcrumbItemData[] {
   return [
     home(t),
     packagesLink(t),
