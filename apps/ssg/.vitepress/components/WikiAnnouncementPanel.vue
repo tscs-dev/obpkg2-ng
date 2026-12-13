@@ -11,11 +11,13 @@ import { ClassValue, cn } from 'cn'
 
 interface Props {
   class?: ClassValue,
-  topic?: string
+  topic?: string,
+  externalLinks?: boolean,
 }
 
 const props = withDefaults(defineProps<Props>(), {
   topic: 'status',
+  externalLinks: false,
 })
 
 const { lang } = useData()
@@ -28,6 +30,12 @@ let abortController: AbortController | null = null
 
 const sourceUrl = computed(() => doc.value?.sourceUrl ?? buildWikiDocUrl(lang.value, props.topic))
 const shouldRender = computed(() => loading.value || error.value || (doc.value !== null && !doc.value.isEmpty))
+
+const processedHtml = computed(() => {
+  if (!doc.value?.html) return ''
+  if (!props.externalLinks) return doc.value.html
+  return doc.value.html.replace(/<a\s(?![^>]*target=)/g, '<a target="_blank" rel="noopener" ')
+})
 
 async function loadAnnouncement() {
   abortController?.abort()
@@ -116,7 +124,7 @@ onBeforeUnmount(() => {
       <div
         v-else-if="doc?.html"
         class="prose prose-sm prose-site wiki-prose max-w-none text-sm leading-relaxed"
-        v-html="doc.html"
+        v-html="processedHtml"
       />
     </div>
   </section>

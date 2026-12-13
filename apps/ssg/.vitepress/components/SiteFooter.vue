@@ -4,6 +4,8 @@ import { useData } from 'vitepress'
 import { getMessages } from '../i18n'
 import { buildRegUrl } from '../lib/env'
 
+const props = defineProps<{ externalLinks?: boolean }>()
+
 const { lang, localeIndex } = useData()
 const t = computed(() => getMessages(lang.value))
 
@@ -13,6 +15,9 @@ const gplPath = computed(() => {
 })
 
 const aboutUrl = computed(() => buildRegUrl('/about'))
+
+const linkTarget = computed(() => props.externalLinks ? '_blank' : undefined)
+const linkRel = computed(() => props.externalLinks ? 'noopener' : undefined)
 </script>
 
 <template>
@@ -28,12 +33,16 @@ const aboutUrl = computed(() => buildRegUrl('/about'))
       >
         <a
           :href="aboutUrl"
+          :target="linkTarget"
+          :rel="linkRel"
           class="hover:text-foreground transition-colors"
         >
           {{ t.footer.about }}
         </a>
         <a
           :href="gplPath"
+          :target="linkTarget"
+          :rel="linkRel"
           class="hover:text-foreground transition-colors"
         >
           {{ t.footer.gplv3 }}

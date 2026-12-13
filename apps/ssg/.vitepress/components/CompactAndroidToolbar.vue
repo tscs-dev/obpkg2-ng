@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, onUnmounted } from 'vue'
 import { useData, useRouter } from 'vitepress'
 import { Globe } from '@lucide/vue'
 import { SUPPORTED_LOCALES, getMessages } from '../i18n'
+import { nativeBridgeActive } from '../lib/nativeBridge'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,6 +11,13 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+
+declare global {
+  interface Window {
+    bcs?: { onBulletinReady(localesJson: string, currentLocale: string): void }
+    bcsBulletin?: { onLocaleChanged(code: string): void }
+  }
+}
 
 const { lang, localeIndex } = useData()
 const router = useRouter()
@@ -40,10 +48,35 @@ function handleLocaleChange(targetCode: unknown) {
   if (typeof targetCode !== 'string' || !targetCode) return
   router.go(`/${targetCode}/index.android.html`)
 }
+
+onMounted(() => {
+  if (typeof window.bcs !== 'undefined' && typeof window.bcs.onBulletinReady === 'function') {
+    nativeBridgeActive.value = true
+
+    window.bcsBulletin = {
+      onLocaleChanged(code: string) {
+        handleLocaleChange(code)
+      },
+    }
+
+    window.bcs.onBulletinReady(
+      JSON.stringify(shuffledLocales),
+      currentLocaleCode.value,
+    )
+  }
+})
+
+onUnmounted(() => {
+  delete window.bcsBulletin
+})
 </script>
 
 <template>
-  <header class="sticky top-0 z-50 h-11 bg-toolbar-bg text-white shrink-0 border-b border-black/10">
+  <header
+    v-show="!nativeBridgeActive"
+    id="compact-android-toolbar"
+    class="sticky top-0 z-50 h-11 bg-toolbar-bg text-white shrink-0 border-b border-black/10"
+  >
     <div class="max-w-2xl mx-auto px-3.5 sm:px-5 h-full flex items-center justify-between gap-3">
       <div class="flex items-baseline gap-2 min-w-0 select-none">
         <span class="text-sm font-bold tracking-tight truncate">{{ t.brand.title }}</span>

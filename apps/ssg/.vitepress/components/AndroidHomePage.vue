@@ -51,7 +51,7 @@ const gplPath = computed(() => {
       </section>
 
       <!-- 1. 站点公告（置顶优先显示；旧版失效 uptime 表格已移除） -->
-      <WikiAnnouncementPanel class="-mx-3.5 -sm:mx-5 -mt-4" topic="status" />
+      <WikiAnnouncementPanel class="-mx-3.5 -sm:mx-5 -mt-4" topic="status" external-links />
       
       <!-- 2. 预留广告位（由 VITE_ANDROID_AD_ENABLED 控制，默认关闭时零 DOM 输出） -->
       <AndroidAdSlot />
@@ -86,6 +86,8 @@ const gplPath = computed(() => {
               <a
                 v-if="seg.type === 'gplLink'"
                 :href="gplPath"
+                target="_blank"
+                rel="noopener"
                 class="text-primary hover:underline underline-offset-4"
               >{{ t.android.licenseGplLink }}</a>
               <template v-else>{{ seg.text }}</template>
@@ -97,5 +99,5 @@ const gplPath = computed(() => {
     </div>
   </main>
 
-  <SiteFooter />
+  <SiteFooter external-links />
 </template>

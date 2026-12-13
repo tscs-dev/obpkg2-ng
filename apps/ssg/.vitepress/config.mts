@@ -89,6 +89,13 @@ export default ({ mode }: ConfigEnv) => {
         }
       }
   
+      // 3. android-compact 页面注入防闪烁脚本：同步检测 JS 桥接并隐藏网页工具栏
+      if (pageData.frontmatter.shell === 'android-compact') {
+        head.push(['script', {},
+          `if(typeof window!=='undefined'&&typeof window.bcs!=='undefined'&&typeof window.bcs.onBulletinReady==='function'){document.documentElement.classList.add('bcs-native-locale')}`,
+        ])
+      }
+
       pageData.frontmatter.head ??= []
       pageData.frontmatter.head.push(...head)
     },

@@ -289,3 +289,12 @@
 .VPLocalNav {
   display: none;
 }
+
+/* 原生客户端 JS 桥接激活时隐藏网页工具栏，防止首次绘制闪烁 */
+html.bcs-native-locale #compact-android-toolbar {
+  display: none !important;
+}
+
+html.bcs-native-locale [data-layout-root] {
+  --vp-layout-top-height: 0px !important;
+}
