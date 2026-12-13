@@ -197,7 +197,7 @@ async function performSave() {
     Platform: platform.value,
     Version: version.value.trim(),
     Size: fileSize.value.trim(),
-    Service: 'bcstianjin',
+    Service: 'bcssrc',
     URLParam: storagePath.value.trim(),
     AuthParam: authEmail.value.trim(),
   }
