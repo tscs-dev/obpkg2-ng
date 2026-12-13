@@ -2,16 +2,16 @@
 import { computed } from 'vue'
 import { cn } from 'cn'
 
-export type PlatformId = 'hmmsim' | 'hmmsimlegacy' | 'openbve'
+type PlatformId = 'hmmsim' | 'hmmsimlegacy' | 'openbve'
 
-export interface PlatformMeta {
+interface PlatformMeta {
   id: PlatformId
   name: string
   shortCode: string
   color: string
 }
 
-export const PLATFORMS: Record<PlatformId, PlatformMeta> = {
+const PLATFORMS: Record<PlatformId, PlatformMeta> = {
   hmmsim: {
     id: 'hmmsim',
     name: 'Hmmsim 2',
