@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted } from 'vue'
+import { computed, onMounted, onUnmounted, watch } from 'vue'
 import { useData, useRouter } from 'vitepress'
 import { Globe } from '@lucide/vue'
 import { SUPPORTED_LOCALES, getMessages } from '../i18n'
@@ -49,6 +49,13 @@ function handleLocaleChange(targetCode: unknown) {
   router.go(`/${targetCode}/index.android.html`)
 }
 
+function notifyNativeBridge() {
+  window.bcs!.onBulletinReady(
+    JSON.stringify(shuffledLocales),
+    currentLocaleCode.value,
+  )
+}
+
 onMounted(() => {
   if (typeof window.bcs !== 'undefined' && typeof window.bcs.onBulletinReady === 'function') {
     nativeBridgeActive.value = true
@@ -59,10 +66,15 @@ onMounted(() => {
       },
     }
 
-    window.bcs.onBulletinReady(
-      JSON.stringify(shuffledLocales),
-      currentLocaleCode.value,
-    )
+    notifyNativeBridge()
+  }
+})
+
+// VitePress SPA 导航不会重新挂载组件，但 localeIndex 会响应式更新；
+// 监听变化以通知原生端更新当前选中语言。
+watch(currentLocaleCode, () => {
+  if (nativeBridgeActive.value) {
+    notifyNativeBridge()
   }
 })
 
